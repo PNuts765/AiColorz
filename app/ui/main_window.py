@@ -1,14 +1,8 @@
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (
-    QLabel,
-    QListWidget,
-    QMainWindow,
-    QSplitter,
-    QStatusBar,
-    QToolBar,
-    QTreeWidget,
-    QTreeWidgetItem,
-)
+from PySide6.QtWidgets import QMainWindow, QSplitter, QStatusBar, QToolBar
+
+from app.ui.preview import PreviewPanel
+from app.ui.sidebar import CharacterSidebar
 
 
 class MainWindow(QMainWindow):
@@ -39,22 +33,8 @@ class MainWindow(QMainWindow):
     def create_layout(self):
         splitter = QSplitter(Qt.Horizontal)
 
-        sidebar = QTreeWidget()
-        sidebar.setHeaderHidden(True)
-
-        official = QTreeWidgetItem(["Official Characters"])
-        official.addChild(QTreeWidgetItem(["Rose"]))
-        official.addChild(QTreeWidgetItem(["Lucy"]))
-        official.addChild(QTreeWidgetItem(["Magnolia"]))
-
-        my_chars = QTreeWidgetItem(["My Characters"])
-
-        sidebar.addTopLevelItem(official)
-        sidebar.addTopLevelItem(my_chars)
-        sidebar.expandAll()
-
-        preview = QLabel("Preview Area")
-        preview.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        sidebar = CharacterSidebar()
+        preview = PreviewPanel()
 
         splitter.addWidget(sidebar)
         splitter.addWidget(preview)

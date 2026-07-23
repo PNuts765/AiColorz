@@ -1,0 +1,20 @@
+{
+  "official": [
+    {
+      "id": "001",
+      "name": "Rose",
+      "category": "Official"
+    },
+    {
+      "id": "002",
+      "name": "Lucy",
+      "category": "Official"
+    },
+    {
+      "id": "003",
+      "name": "Magnolia",
+      "category": "Official"
+    }
+  ],
+  "custom": []
+}
