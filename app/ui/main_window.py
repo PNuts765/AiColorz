@@ -33,11 +33,15 @@ class MainWindow(QMainWindow):
     def create_layout(self):
         splitter = QSplitter(Qt.Horizontal)
 
-        sidebar = CharacterSidebar()
-        preview = PreviewPanel()
+        self.sidebar = CharacterSidebar()
+        self.preview = PreviewPanel()
 
-        splitter.addWidget(sidebar)
-        splitter.addWidget(preview)
+        self.sidebar.character_selected.connect(
+            self.preview.show_character
+        )
+
+        splitter.addWidget(self.sidebar)
+        splitter.addWidget(self.preview)
 
         splitter.setStretchFactor(0, 1)
         splitter.setStretchFactor(1, 4)
